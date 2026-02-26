@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sorting Algorithms Visualizer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="noise-overlay"></div>
+
+<div class="container">
+
+    <header>
+        <div class="header-tag">// ALGORITHM LAB</div>
+        <h1>Sorting <span class="accent">Visualizer</span></h1>
+        <p>Watch algorithms think — step by step, in real time.</p>
+    </header>
+
+    <div class="controls">
+
+        <div class="control-group">
+            <label for="algorithm-select">Algorithm</label>
+            <select id="algorithm-select">
+                <option value="">— Select —</option>
+                <option value="bubble">Bubble Sort</option>
+                <option value="selection">Selection Sort</option>
+                <option value="insertion">Insertion Sort</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="array-length">Array Length</label>
+            <input type="number" id="array-length" min="1" max="20" placeholder="e.g. 5">
+        </div>
+
+        <div class="control-group">
+            <label for="array-input">Elements <span class="hint">(comma separated)</span></label>
+            <div class="input-with-btn">
+                <input type="text" id="array-input" placeholder="e.g. 5, 3, 8, 1, 2">
+                <button id="random-btn" class="btn btn-random" title="Generate random array">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+                    Random
+                </button>
+            </div>
+        </div>
+
+        <div class="control-group btn-group">
+            <button id="start-btn" class="btn btn-start">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                Start
+            </button>
+            <button id="reset-btn" class="btn btn-reset">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>
+                Reset
+            </button>
+        </div>
+
+    </div>
+
+    <div class="info-panel">
+        <div class="info-card">
+            <span class="info-label">Algorithm</span>
+            <span class="info-value" id="current-algorithm">—</span>
+        </div>
+        <div class="info-card">
+            <span class="info-label">Status</span>
+            <span class="info-value" id="status">Ready</span>
+        </div>
+        <div class="info-card highlight">
+            <span class="info-label">Comparisons</span>
+            <span class="info-value counter" id="comparisons">0</span>
+        </div>
+        <div class="info-card highlight">
+            <span class="info-label">Swaps</span>
+            <span class="info-value counter" id="swaps">0</span>
+        </div>
+    </div>
+
+    <div class="visualization-wrapper">
+        <div class="visualization-area" id="array-container">
+            <div class="empty-state">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                <p>Enter array values to begin</p>
+            </div>
+        </div>
+        <div class="legend">
+            <span class="legend-item"><span class="dot default"></span>Default</span>
+            <span class="legend-item"><span class="dot comparing"></span>Comparing</span>
+            <span class="legend-item"><span class="dot swapping"></span>Swapping</span>
+            <span class="legend-item"><span class="dot sorted"></span>Sorted</span>
+        </div>
+    </div>
+
+    <div class="description-box">
+        <div class="desc-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path fill="white" d="M12 7h.01M11 11h1v6h1"/></svg>
+            Step Description
+        </div>
+        <p id="step-description">Enter your array values, choose an algorithm, then hit Start.</p>
+    </div>
+
+    <footer>
+        <p>Built for learning — sorting algorithms made visual</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
